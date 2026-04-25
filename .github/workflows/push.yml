@@ -1,0 +1,30 @@
+name: 每日天气推送
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 安装依赖
+        run: npm install
+
+      - name: 执行推送
+        run: node index.js
+        env:
+          APPID: ${{ secrets.APPID }}
+          APPSECRET: ${{ secrets.APPSECRET }}
+          OPENID: ${{ secrets.OPENID }}
+          TEMPLATE_ID: ${{ secrets.TEMPLATE_ID }}
+          WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
+          CITY_ID: ${{ secrets.CITY_ID }}
